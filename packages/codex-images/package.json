@@ -1,0 +1,30 @@
+{
+  "name": "@trongthanh/pi-roam-codex-images",
+  "version": "1.0.0",
+  "description": "Sign in to Codex Images without adding chat models, then generate and preview images in Pi Roam chat.",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit && pi-roam plugin check"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.12.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-roam": "1.12.0",
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.0"
+  },
+  "exports": {
+    "./contract": "./contract.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trongthanh/pi-roam-plugins.git",
+    "directory": "packages/codex-images"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "trongthanh.codeximages",
+  "version": "1.0.0",
+  "title": "Codex Images",
+  "description": "Sign in to Codex Images without adding chat models, then generate and preview images in Pi Roam chat.",
+  "icon": "auto_awesome",
+  "requires": [
+    "pi.providers",
+    "pi.harness",
+    "pi.environments",
+    "pi.auth",
+    "pi.secrets",
+    "pi.transcript",
+    "pi.files"
+  ]
+}

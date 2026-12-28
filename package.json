@@ -1,0 +1,19 @@
+{
+  "name": "pi-roam-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Custom plugins for Pi Roam.",
+  "repository": "github:trongthanh/pi-roam-plugins",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "workspaces": ["packages/*"],
+  "chord": {
+    "plugins": ["packages/*"]
+  },
+  "scripts": {
+    "check": "npm run check --workspaces --if-present",
+    "test": "npm test --workspaces --if-present"
+  }
+}
