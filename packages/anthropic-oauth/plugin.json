@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "trongthanh.anthropicoauth",
+  "version": "0.1.0",
+  "title": "Anthropic OAuth",
+  "description": "Untested with a live account: sign in to Claude and stream chat through CLIProxyAPI.",
+  "icon": "key",
+  "requires": ["pi.providers", "pi.auth", "pi.secrets", "pi.harness"]
+}

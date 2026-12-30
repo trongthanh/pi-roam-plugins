@@ -4,6 +4,7 @@ A monorepo of custom plugins for [Pi Roam](https://pi.dev/roam).
 
 | Plugin | What it does |
 | --- | --- |
+| [Anthropic OAuth](packages/anthropic-oauth/) | Sign in to Claude in Roam and stream chat through CLIProxyAPI. **Not tested with a live account.** |
 | [Codex Images](packages/codex-images/) | Generate and preview PNGs in Roam chat with a ChatGPT subscription, without adding duplicate GPT chat models. |
 | [UI Preferences](packages/ui-preferences/) | Choose UI, code and chat fonts and a light/dark syntax palette in Preferences. |
 
