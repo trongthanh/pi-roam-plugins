@@ -26,6 +26,16 @@
 	font-family: var(--tt-chat-face);
 }
 
+/* Leave the native size alone unless the reader picks an override. */
+:root[data-tt-chat-size="small"] { --tt-chat-size: 0.875rem; }
+:root[data-tt-chat-size="large"] { --tt-chat-size: 1.125rem; }
+:root[data-tt-chat-size="extra-large"] { --tt-chat-size: 1.25rem; }
+
+:root[data-tt-chat-size]:not([data-tt-chat-size="default"]) [data-transcript-markdown] :where(p, li),
+:root[data-tt-chat-size]:not([data-tt-chat-size="default"]) [data-transcript-user] [class*="message-module_text__"] {
+	font-size: var(--tt-chat-size);
+}
+
 /* Both Shiki surfaces use Elanor's semantic code colors. Override its palette, not the tokenizer or page theme. */
 :root[data-tt-syntax="github"] {
 	--semantic-color-text-code: light-dark(#24292f, #e6edf3);

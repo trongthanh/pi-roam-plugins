@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { CHAT_FONT, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "../preferences.ts";
+import { CHAT_FONT, CHAT_TEXT_SIZE, CHAT_TEXT_SIZES, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "../preferences.ts";
 
-const preferences = [UI_FONT, MONO_FONT, CHAT_FONT, SYNTAX] as const;
+const preferences = [UI_FONT, MONO_FONT, CHAT_FONT, CHAT_TEXT_SIZE, SYNTAX] as const;
 
 test("the requested typography and a scheme-aware palette are selected by default", () => {
-	assert.deepEqual(preferences.map(({ default: value }) => value), ["sf-display", "sf-mono", "default", "dracula"]);
+	assert.deepEqual(preferences.map(({ default: value }) => value), ["sf-display", "sf-mono", "default", "default", "dracula"]);
 });
 
 test("each preference can restore Pi Roam's default and rejects unknown values", () => {
@@ -14,6 +14,12 @@ test("each preference can restore Pi Roam's default and rejects unknown values",
 		const version = preference.version;
 		assert.equal(readPreferenceValue(preference, { version, value: "default" }), "default");
 		assert.equal(readPreferenceValue(preference, { version, value: "unknown" }), preference.default);
+	}
+});
+
+test("all chat text sizes can be saved and read by the preference schema", () => {
+	for (const value of CHAT_TEXT_SIZES) {
+		assert.equal(readPreferenceValue(CHAT_TEXT_SIZE, { version: CHAT_TEXT_SIZE.version, value }), value);
 	}
 });
 

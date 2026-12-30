@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.0]
+
+- Add an account-wide Chat text size preference for sent and received messages. Choose Small, Large, or Extra large, or keep Pi Roam’s default. The setting applies on desktop and mobile without resizing the composer or menus.
+
 ## [0.2.0]
 
 - Discover installed fonts in the local Pi Roam desktop app: a curated list of sans and serif families for UI and chat, and the machine's fixed-width families for monospace.

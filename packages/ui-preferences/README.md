@@ -7,9 +7,10 @@ Open the account menu, choose **Your preferences → Preferences**, and find **U
 | UI font | SF Pro Display | Niphra Sans (Default), curated installed fonts in the local desktop app |
 | Monospace font | SF Mono | Niphra Mono (Default), installed fixed-width families in the local desktop app |
 | Chat font | Inherit UI Font (current UI font name) | Same curated installed families as the UI font |
+| Chat text size | Pi Roam default | Small (0.875 rem), Large (1.125 rem), Extra large (1.25 rem) |
 | Syntax theme | Dracula-inspired | GitHub-inspired, Solarized-inspired, Catppuccin, One Dark-inspired, Pi Roam default |
 
-The syntax palettes follow Pi Roam's own light/dark appearance. Dracula-inspired pairs Alucard with Dracula, Catppuccin pairs Latte with Mocha, and One Dark-inspired pairs One Light with One Dark. The colors are adapted for contrast on Pi Roam's backgrounds. They recolor highlighted code blocks, tool steps, diffs and other surfaces that use Elanor's code tokens, without changing the surrounding UI or how languages are tokenized. The chat input uses the UI font. The chat font changes sent and received message prose, while code remains monospace. Neither setting changes the native terminal's rendering or the content of embedded apps/widgets.
+The syntax palettes follow Pi Roam's own light/dark appearance. Dracula-inspired pairs Alucard with Dracula, Catppuccin pairs Latte with Mocha, and One Dark-inspired pairs One Light with One Dark. The colors are adapted for contrast on Pi Roam's backgrounds. They recolor highlighted code blocks, tool steps, diffs and other surfaces that use Elanor's code tokens, without changing the surrounding UI or how languages are tokenized. The chat input uses the UI font. The chat font and text size settings apply to sent and received message prose on desktop and mobile, while code remains monospace. Neither setting changes the native terminal's rendering or the content of embedded apps/widgets.
 
 The plugin does not bundle or download fonts. The UI uses SF Pro Display if the client exposes it (install it locally for the exact Display face); otherwise it uses the client's system UI font. Code uses SF Mono if it is available to the client, otherwise the system monospace stack. Source Serif 4 is an option when installed locally, just like the other discovered fonts.
 

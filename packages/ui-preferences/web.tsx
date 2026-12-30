@@ -19,7 +19,7 @@ import {
 	UI_FONTS,
 } from "./font-catalog.ts";
 import { LocalFonts } from "./font-inventory.ts";
-import { CHAT_FONT, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "./preferences.ts";
+import { CHAT_FONT, CHAT_TEXT_SIZE, CHAT_TEXT_SIZES, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "./preferences.ts";
 import { typographyPlugin } from "./plugin.ts";
 import "./typography.css";
 
@@ -32,6 +32,11 @@ const messages = typographyPlugin.messages({
 		monoHint: "Code blocks, inline code, diffs and editor text.",
 		chat: "Chat font",
 		chatHint: "Message prose in the transcript. The default follows the UI font; code stays monospace.",
+		chatSize: "Chat text size",
+		chatSizeHint: "Message text in the transcript. This preference is shared across your devices.",
+		small: "Small",
+		large: "Large",
+		"extra-large": "Extra large",
 		syntax: "Syntax theme",
 		syntaxHint: "Token colors for code. Follows Pi Roam’s light or dark appearance.",
 		default: "Pi Roam default",
@@ -94,6 +99,15 @@ function ChatPicker(props: PreferenceControlProps) {
 	]} />;
 }
 
+function ChatSizePicker(props: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [value, onPick] = usePreference(CHAT_TEXT_SIZE);
+	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
+		{ value: "default", label: t("default") },
+		...CHAT_TEXT_SIZES.map((size) => ({ value: size, label: t(size) })),
+	]} />;
+}
+
 function SyntaxPicker(props: PreferenceControlProps) {
 	const { t } = useMessages(messages);
 	const [value, onPick] = usePreference(SYNTAX);
@@ -107,6 +121,7 @@ function TypographyHold() {
 	const [ui] = usePreference(UI_FONT);
 	const [mono] = usePreference(MONO_FONT);
 	const [chat] = usePreference(CHAT_FONT);
+	const [chatSize] = usePreference(CHAT_TEXT_SIZE);
 	const [syntax] = usePreference(SYNTAX);
 	useLayoutEffect(() => {
 		const root = document.documentElement;
@@ -114,6 +129,7 @@ function TypographyHold() {
 			"data-tt-ui-font": ui,
 			"data-tt-mono-font": mono,
 			"data-tt-chat-font": chat,
+			"data-tt-chat-size": chatSize,
 			"data-tt-syntax": syntax,
 		};
 
@@ -128,7 +144,7 @@ function TypographyHold() {
 			root.style.removeProperty("--tt-mono-face");
 			for (const name of Object.keys(attributes)) root.removeAttribute(name);
 		};
-	}, [ui, mono, chat, syntax]);
+	}, [ui, mono, chat, chatSize, syntax]);
 	return null;
 }
 
@@ -156,6 +172,13 @@ export default defineFacet((_host, self) => {
 		title: messages.message("chat"),
 		description: messages.message("chatHint"),
 		component: ChatPicker,
+	});
+	preferenceView(self, {
+		group,
+		preference: CHAT_TEXT_SIZE,
+		title: messages.message("chatSize"),
+		description: messages.message("chatSizeHint"),
+		component: ChatSizePicker,
 	});
 	preferenceView(self, {
 		group,

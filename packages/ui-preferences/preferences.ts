@@ -17,6 +17,14 @@ export const CHAT_FONT = typographyPlugin.preference<"default" | UiFont>("chat-f
 	schema: oneOf("default", ...UI_FONT_IDS),
 	default: "default",
 });
+export const CHAT_TEXT_SIZES = ["small", "large", "extra-large"] as const;
+export type ChatTextSize = (typeof CHAT_TEXT_SIZES)[number];
+
+export const CHAT_TEXT_SIZE = typographyPlugin.preference<"default" | ChatTextSize>("chat-text-size", {
+	version: 1,
+	schema: oneOf("default", ...CHAT_TEXT_SIZES),
+	default: "default",
+});
 export const SYNTAX_PALETTES = ["github", "solarized", "dracula", "catppuccin", "one-dark"] as const;
 export type SyntaxPalette = (typeof SYNTAX_PALETTES)[number];
 
