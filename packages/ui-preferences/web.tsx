@@ -1,14 +1,25 @@
-import { defineFacet, type Preference, Translations } from "@earendil-works/pi-roam/v1";
-import { pageHold, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { pageHold, useHeld, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { HostNeedsSeparateBar } from "@earendil-works/pi-roam/v1/web/chrome";
 import {
-	type ChoiceOption,
 	PreferenceChoice,
 	type PreferenceControlProps,
 	preferenceView,
 	usePreference,
 } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect } from "react";
-import { CHAT_FONT, MONO_FONT, SYNTAX, SYNTAX_PALETTES, type SyntaxPalette, UI_FONT } from "./preferences.ts";
+import {
+	fontOptions,
+	fontStack,
+	monoFace,
+	monoOptions,
+	NO_FONTS,
+	UI_FONT_IDS,
+	type UiFont,
+	UI_FONTS,
+} from "./font-catalog.ts";
+import { LocalFonts } from "./font-inventory.ts";
+import { CHAT_FONT, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "./preferences.ts";
 import { typographyPlugin } from "./plugin.ts";
 import "./typography.css";
 
@@ -16,17 +27,18 @@ const messages = typographyPlugin.messages({
 	en: {
 		group: "UI Preferences",
 		ui: "UI font",
-		uiHint: "Menus, buttons and other interface text.",
+		uiHint: "Menus, buttons and the chat input.",
 		mono: "Monospace font",
 		monoHint: "Code blocks, inline code, diffs and editor text.",
 		chat: "Chat font",
-		chatHint: "Message prose in the transcript. Code keeps its monospace font.",
+		chatHint: "Message prose in the transcript. The default follows the UI font; code stays monospace.",
 		syntax: "Syntax theme",
 		syntaxHint: "Token colors for code. Follows Pi Roam’s light or dark appearance.",
 		default: "Pi Roam default",
-		sfDisplay: "SF Pro Display",
-		sfMono: "SF Mono",
-		sourceSerif: "Source Serif 4",
+		defaultFont: (face: string) => `${face} (Default)`,
+		inheritUiFont: (face: string) => `Inherit UI Font (${face})`,
+		niphraSans: "Niphra Sans",
+		niphraMono: "Niphra Mono",
 		github: "GitHub-inspired",
 		solarized: "Solarized-inspired",
 		dracula: "Dracula-inspired",
@@ -35,24 +47,61 @@ const messages = typographyPlugin.messages({
 	},
 });
 
-type Label = "default" | "sfDisplay" | "sfMono" | "sourceSerif" | SyntaxPalette;
-
-function picker<T extends string>(preference: Preference<T>, choices: readonly (readonly [T, Label])[]) {
-	return function TypographyPicker(props: PreferenceControlProps) {
-		const { t } = useMessages(messages);
-		const [value, onPick] = usePreference(preference);
-		const options: ChoiceOption<T>[] = choices.map(([key, label]) => ({ value: key, label: t(label) }));
-		return <PreferenceChoice {...props} value={value} onPick={onPick} options={options} />;
-	};
+// The host bridge marks native desktop views. Only ask on a loopback Pi: on a remote Pi server's fonts are unrelated.
+function useLocalFonts() {
+	const desktop = useRegistry(HostNeedsSeparateBar) === true;
+	const local = ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostname);
+	const enabled = desktop && local;
+	const hold = useHeld(LocalFonts, enabled ? {} : undefined, ["inventory"]);
+	return { enabled, inventory: hold.kind === "ready" ? hold.held.data.inventory : NO_FONTS };
 }
 
-const UiPicker = picker(UI_FONT, [["sf-display", "sfDisplay"], ["default", "default"]]);
-const MonoPicker = picker(MONO_FONT, [["sf-mono", "sfMono"], ["default", "default"]]);
-const ChatPicker = picker(CHAT_FONT, [["source-serif-4", "sourceSerif"], ["default", "default"]]);
-const SyntaxPicker = picker(SYNTAX, [
-	...SYNTAX_PALETTES.map((palette) => [palette, palette] as const),
-	["default", "default"],
-]);
+// Both prose pickers offer the same local sans and serif families, plus their own saved choice.
+function useProseFontOptions(current: UiFont | "default") {
+	const { enabled, inventory } = useLocalFonts();
+	return fontOptions(UI_FONTS, UI_FONT_IDS, enabled ? inventory.ui : ["sf-display"], current);
+}
+
+function UiPicker(props: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [value, onPick] = usePreference(UI_FONT);
+	const options = useProseFontOptions(value);
+	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
+		{ value: "default", label: t("defaultFont", t("niphraSans")) },
+		...options,
+	]} />;
+}
+
+function MonoPicker(props: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [value, onPick] = usePreference(MONO_FONT);
+	const { enabled, inventory } = useLocalFonts();
+	const options = monoOptions(enabled ? inventory.mono : ["SF Mono"], value);
+	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
+		{ value: "default", label: t("defaultFont", t("niphraMono")) },
+		...options,
+	]} />;
+}
+
+function ChatPicker(props: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [ui] = usePreference(UI_FONT);
+	const [value, onPick] = usePreference(CHAT_FONT);
+	const options = useProseFontOptions(value);
+	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
+		{ value: "default", label: t("inheritUiFont", ui === "default" ? t("niphraSans") : UI_FONTS[ui].name) },
+		...options,
+	]} />;
+}
+
+function SyntaxPicker(props: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [value, onPick] = usePreference(SYNTAX);
+	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
+		...SYNTAX_PALETTES.map((palette) => ({ value: palette, label: t(palette) })),
+		{ value: "default", label: t("default") },
+	]} />;
+}
 
 function TypographyHold() {
 	const [ui] = usePreference(UI_FONT);
@@ -67,8 +116,16 @@ function TypographyHold() {
 			"data-tt-chat-font": chat,
 			"data-tt-syntax": syntax,
 		};
+
+		if (ui !== "default") root.style.setProperty("--tt-ui-face", fontStack(UI_FONTS[ui]));
+		if (chat !== "default") root.style.setProperty("--tt-chat-face", fontStack(UI_FONTS[chat]));
+		const monoFont = monoFace(mono);
+		if (monoFont !== undefined) root.style.setProperty("--tt-mono-face", fontStack(monoFont, true));
 		for (const [name, value] of Object.entries(attributes)) root.setAttribute(name, value);
 		return () => {
+			root.style.removeProperty("--tt-ui-face");
+			root.style.removeProperty("--tt-chat-face");
+			root.style.removeProperty("--tt-mono-face");
 			for (const name of Object.keys(attributes)) root.removeAttribute(name);
 		};
 	}, [ui, mono, chat, syntax]);

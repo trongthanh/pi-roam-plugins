@@ -1,44 +1,28 @@
-/* Source Serif 4 variable fonts from Adobe's 4.005R release. The OFL is in fonts/OFL.md. */
-@font-face {
-	font-family: "Typography Source Serif 4";
-	src: url("./fonts/SourceSerif4Variable-Roman.woff2") format("woff2");
-	font-style: normal;
-	font-weight: 200 900;
-	font-display: swap;
+:root[data-tt-ui-font]:not([data-tt-ui-font="default"]) {
+	--semantic-font-family-ui: var(--tt-ui-face);
 }
 
-@font-face {
-	font-family: "Typography Source Serif 4";
-	src: url("./fonts/SourceSerif4Variable-Italic.woff2") format("woff2");
-	font-style: italic;
-	font-weight: 200 900;
-	font-display: swap;
+/* Bind the editable prompt directly to the UI face without changing the composer's size or line height. */
+:root[data-tt-ui-font]:not([data-tt-ui-font="default"]) [data-composer-field] [data-message] {
+	font-family: var(--semantic-font-family-ui);
 }
 
-:root[data-tt-ui-font="sf-display"] {
-	--semantic-font-family-ui: "SF Pro Display", "SF Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+:root[data-tt-mono-font]:not([data-tt-mono-font="default"]) {
+	--semantic-font-family-code: var(--tt-mono-face);
 }
 
-:root[data-tt-mono-font="sf-mono"] {
-	--semantic-font-family-code: "SF Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-}
-
-:root[data-tt-mono-font="sf-mono"] :where(pre, code, kbd, samp) {
+:root[data-tt-mono-font]:not([data-tt-mono-font="default"]) :where(pre, code, kbd, samp) {
 	font-family: var(--semantic-font-family-code);
 }
 
-:root[data-tt-chat-font="source-serif-4"] {
-	--tt-chat-face: "Typography Source Serif 4", "Source Serif 4", Georgia, serif;
-}
-
 /* Assistant and agent Markdown: the Prose component binds its body and heading fonts to these tokens. */
-:root[data-tt-chat-font="source-serif-4"] [data-transcript-markdown] {
+:root[data-tt-chat-font]:not([data-tt-chat-font="default"]) [data-transcript-markdown] {
 	--semantic-typography-prose-primary-font-family: var(--tt-chat-face);
 	--semantic-typography-prose-secondary-font-family: var(--tt-chat-face);
 }
 
 /* Reader messages use Elanor's Message.Text rather than Markdown. Leave the sender, buttons and time in the UI face. */
-:root[data-tt-chat-font="source-serif-4"] [data-transcript-user] [class*="message-module_text__"] {
+:root[data-tt-chat-font]:not([data-tt-chat-font="default"]) [data-transcript-user] [class*="message-module_text__"] {
 	font-family: var(--tt-chat-face);
 }
 

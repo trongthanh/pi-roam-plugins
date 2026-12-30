@@ -6,7 +6,7 @@ import { CHAT_FONT, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "../prefe
 const preferences = [UI_FONT, MONO_FONT, CHAT_FONT, SYNTAX] as const;
 
 test("the requested typography and a scheme-aware palette are selected by default", () => {
-	assert.deepEqual(preferences.map(({ default: value }) => value), ["sf-display", "sf-mono", "source-serif-4", "dracula"]);
+	assert.deepEqual(preferences.map(({ default: value }) => value), ["sf-display", "sf-mono", "default", "dracula"]);
 });
 
 test("each preference can restore Pi Roam's default and rejects unknown values", () => {
