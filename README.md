@@ -21,8 +21,8 @@ configure it.
 
 ## Development
 
-Use Node.js 26.15.1 or later in the Node 26 line (see `.nvmrc`), matching the
-Pi Roam CLI, and run these commands from the repository root:
+Use Node.js 26.15.1 or newer, matching the Pi Roam CLI minimum. `.nvmrc`
+selects the latest Node 26 release. Run these commands from the repository root:
 
 ```sh
 npm ci --ignore-scripts
