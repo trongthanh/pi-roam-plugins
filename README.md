@@ -7,6 +7,7 @@ A monorepo of custom plugins for [Pi Roam](https://pi.dev/roam).
 | [Anthropic OAuth](packages/anthropic-oauth/) | Sign in to Claude in Roam and stream chat through CLIProxyAPI. **Not tested with a live account.** |
 | [Codex Images](packages/codex-images/) | Generate and preview PNGs in Roam chat with a ChatGPT subscription, without adding duplicate GPT chat models. |
 | [Pi Roam QoL](packages/qol/) | Quality-of-life improvements, starting with copying paths from the Files pane. |
+| [OpenTelemetry](packages/telemetry/) | Send agent usage to Claude Code's OpenTelemetry endpoint under the same metric names. Off by default; turn it on per project. |
 | [UI Preferences](packages/ui-preferences/) | Choose UI, code and chat fonts and a light/dark syntax palette in Preferences. |
 
 ## Install

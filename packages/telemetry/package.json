@@ -1,0 +1,27 @@
+{
+  "name": "@trongthanh/pi-roam-telemetry",
+  "version": "0.3.0",
+  "description": "Send agent usage to the OpenTelemetry collector Claude Code uses, under the same metric and event names. Off by default; turn it on per project.",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --import @earendil-works/pi-roam/v1/testing/register --test --test-force-exit \"test/*.test.ts\"",
+    "check": "tsc --noEmit && pi-roam plugin check"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.12.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-roam": "1.12.0",
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trongthanh/pi-roam-plugins.git",
+    "directory": "packages/telemetry"
+  }
+}

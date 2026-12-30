@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "trongthanh.telemetry",
+  "version": "0.3.0",
+  "title": "OpenTelemetry",
+  "description": "Send agent usage to the OpenTelemetry collector Claude Code uses, under the same metric and event names. Off by default; turn it on per project.",
+  "icon": "monitoring",
+  "requires": ["pi.harness"]
+}
