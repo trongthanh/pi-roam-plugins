@@ -1,0 +1,107 @@
+/* Source Serif 4 variable fonts from Adobe's 4.005R release. The OFL is in fonts/OFL.md. */
+@font-face {
+	font-family: "Typography Source Serif 4";
+	src: url("./fonts/SourceSerif4Variable-Roman.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Typography Source Serif 4";
+	src: url("./fonts/SourceSerif4Variable-Italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 200 900;
+	font-display: swap;
+}
+
+:root[data-tt-ui-font="sf-display"] {
+	--semantic-font-family-ui: "SF Pro Display", "SF Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+:root[data-tt-mono-font="sf-mono"] {
+	--semantic-font-family-code: "SF Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root[data-tt-mono-font="sf-mono"] :where(pre, code, kbd, samp) {
+	font-family: var(--semantic-font-family-code);
+}
+
+:root[data-tt-chat-font="source-serif-4"] {
+	--tt-chat-face: "Typography Source Serif 4", "Source Serif 4", Georgia, serif;
+}
+
+/* Assistant and agent Markdown: the Prose component binds its body and heading fonts to these tokens. */
+:root[data-tt-chat-font="source-serif-4"] [data-transcript-markdown] {
+	--semantic-typography-prose-primary-font-family: var(--tt-chat-face);
+	--semantic-typography-prose-secondary-font-family: var(--tt-chat-face);
+}
+
+/* Reader messages use Elanor's Message.Text rather than Markdown. Leave the sender, buttons and time in the UI face. */
+:root[data-tt-chat-font="source-serif-4"] [data-transcript-user] [class*="message-module_text__"] {
+	font-family: var(--tt-chat-face);
+}
+
+/* Both Shiki surfaces use Elanor's semantic code colors. Override its palette, not the tokenizer or page theme. */
+:root[data-tt-syntax="github"] {
+	--semantic-color-text-code: light-dark(#24292f, #e6edf3);
+	--semantic-color-text-code-comment: light-dark(#57606a, #9da7b3);
+	--semantic-color-text-code-punctuation: light-dark(#424a53, #c9d1d9);
+	--semantic-color-text-code-keyword: light-dark(#a40e26, #ff7b72);
+	--semantic-color-text-code-function: light-dark(#6639ba, #d2a8ff);
+	--semantic-color-text-code-variable: light-dark(#953800, #ffa657);
+	--semantic-color-text-code-string: light-dark(#0a3069, #a5d6ff);
+	--semantic-color-text-code-number: light-dark(#0550ae, #79c0ff);
+	--semantic-color-text-code-type: light-dark(#116329, #7ee787);
+}
+
+:root[data-tt-syntax="solarized"] {
+	--semantic-color-text-code: light-dark(#364b53, #c1cecc);
+	--semantic-color-text-code-comment: light-dark(#53696b, #9caba7);
+	--semantic-color-text-code-punctuation: light-dark(#465d66, #a9bbbf);
+	--semantic-color-text-code-keyword: light-dark(#8b2754, #ff86ac);
+	--semantic-color-text-code-function: light-dark(#005a89, #71c4ff);
+	--semantic-color-text-code-variable: light-dark(#874318, #f9a97c);
+	--semantic-color-text-code-string: light-dark(#00635f, #62d7ca);
+	--semantic-color-text-code-number: light-dark(#6f5300, #e7c25d);
+	--semantic-color-text-code-type: light-dark(#4c6200, #b9d76b);
+}
+
+/* Alucard / Dracula, adapted for Pi Roam's surfaces. */
+:root[data-tt-syntax="dracula"] {
+	--semantic-color-text-code: light-dark(#1f1f1f, #f8f8f2);
+	--semantic-color-text-code-comment: light-dark(#6c664b, #9faedb);
+	--semantic-color-text-code-punctuation: light-dark(#514a37, #d6d6ce);
+	--semantic-color-text-code-keyword: light-dark(#a3144d, #ff79c6);
+	--semantic-color-text-code-function: light-dark(#14710a, #50fa7b);
+	--semantic-color-text-code-variable: light-dark(#93410c, #ffb86c);
+	--semantic-color-text-code-string: light-dark(#7a6311, #f1fa8c);
+	--semantic-color-text-code-number: light-dark(#644ac9, #bd93f9);
+	--semantic-color-text-code-type: light-dark(#036a96, #8be9fd);
+}
+
+/* Catppuccin Latte / Mocha, with darker light-mode accents for contrast. */
+:root[data-tt-syntax="catppuccin"] {
+	--semantic-color-text-code: light-dark(#4c4f69, #cdd6f4);
+	--semantic-color-text-code-comment: light-dark(#65677d, #9399b2);
+	--semantic-color-text-code-punctuation: light-dark(#5c5f77, #a6adc8);
+	--semantic-color-text-code-keyword: light-dark(#7930d2, #cba6f7);
+	--semantic-color-text-code-function: light-dark(#1a55cc, #89b4fa);
+	--semantic-color-text-code-variable: light-dark(#bd1838, #f38ba8);
+	--semantic-color-text-code-string: light-dark(#32732c, #a6e3a1);
+	--semantic-color-text-code-number: light-dark(#a64813, #fab387);
+	--semantic-color-text-code-type: light-dark(#176e66, #94e2d5);
+}
+
+/* One Light / One Dark, with extra contrast for comments and light-mode accents. */
+:root[data-tt-syntax="one-dark"] {
+	--semantic-color-text-code: light-dark(#383a42, #abb2bf);
+	--semantic-color-text-code-comment: light-dark(#666873, #959dab);
+	--semantic-color-text-code-punctuation: light-dark(#50535c, #abb2bf);
+	--semantic-color-text-code-keyword: light-dark(#a626a4, #c678dd);
+	--semantic-color-text-code-function: light-dark(#255cbd, #61afef);
+	--semantic-color-text-code-variable: light-dark(#b5312c, #eb7d85);
+	--semantic-color-text-code-string: light-dark(#347a33, #98c379);
+	--semantic-color-text-code-number: light-dark(#8a5700, #d19a66);
+	--semantic-color-text-code-type: light-dark(#006978, #56b6c2);
+}

@@ -5,6 +5,7 @@ A monorepo of custom plugins for [Pi Roam](https://pi.dev/roam).
 | Plugin | What it does |
 | --- | --- |
 | [Codex Images](packages/codex-images/) | Generate and preview PNGs in Roam chat with a ChatGPT subscription, without adding duplicate GPT chat models. |
+| [UI Preferences](packages/ui-preferences/) | Choose UI, code and chat fonts and a light/dark syntax palette in Preferences. |
 
 ## Install
 
@@ -20,7 +21,8 @@ configure it.
 
 ## Development
 
-Use Node.js 26.15.1 or newer and run these commands from the repository root:
+Use Node.js 26.15.1 or newer, matching the Pi Roam CLI minimum. `.nvmrc`
+selects the latest Node 26 release. Run these commands from the repository root:
 
 ```sh
 npm ci --ignore-scripts
@@ -28,8 +30,11 @@ npm run check
 npm test
 ```
 
+`npm run check` runs TypeScript and `pi-roam plugin check` for each plugin.
+
 To develop against the running app, add the absolute path of this checkout as a
 folder source in Roam, then use **Apply** on the Plugins page after changes.
+The desktop app uses its bundled runtime independently of this repo's Node version.
 
 Add each new plugin under `packages/<plugin-name>/` with its own `package.json`,
 `plugin.json`, facets, README and tests. The root npm workspace shares one
