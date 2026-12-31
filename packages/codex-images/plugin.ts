@@ -1,3 +1,3 @@
 import { plugin } from "@earendil-works/pi-roam/v1";
 
-export const codexImages = plugin("trongthanh.codeximages");
+export const codexImages = plugin("trongthanh.codex-images");

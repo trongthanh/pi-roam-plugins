@@ -1,6 +1,6 @@
 {
   "name": "@trongthanh/pi-roam-ui-preferences",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Choose Pi Roam's UI, monospace and chat typefaces and its syntax palette from your preferences.",
   "keywords": [
     "pi-roam-plugin"

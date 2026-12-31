@@ -12,8 +12,7 @@ Extend an existing package when the feature fits its purpose (small UI improveme
 1. **Create** `packages/<name>/`, following an existing package: `package.json`, `plugin.json`, `plugin.ts`, the facets
    it needs, `tsconfig.json`, `README.md`, `CHANGELOG.md`, `LICENSE`, and tests in `test/`.
    - The plugin name is `trongthanh.<name>` and the npm name `@trongthanh/pi-roam-<name>`.
-   - Existing names stay as they are, even where they differ (`packages/ui-preferences` is `trongthanh.typography`):
-     stored settings hang on them.
+   - Keep established plugin IDs stable unless a rename is explicitly requested: stored settings hang on them.
    - Keep the version the same in `package.json` and `plugin.json`.
    - Don't use `pi__control__plugins__new` or `pi-roam plugin new`: they make a standalone repository and link it
      before it is written.

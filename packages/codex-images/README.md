@@ -6,6 +6,8 @@ fallback is used. The chat model itself can be from a different provider.
 
 ## Setup
 
+Pi Roam plugin ID: `trongthanh.codex-images`.
+
 1. [Install the Pi Roam Plugins repository](../../README.md#install).
 2. In the desired workspace's **Settings → + New**, add **Codex Images** and
    sign in with ChatGPT. It needs Admin and lives only where you explicitly add

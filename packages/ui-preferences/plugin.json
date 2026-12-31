@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-  "name": "trongthanh.typography",
-  "version": "0.3.0",
+  "name": "trongthanh.ui-preferences",
+  "version": "0.3.2",
   "title": "UI Preferences",
   "description": "Choose Pi Roam's UI, monospace and chat typefaces and its syntax palette from your preferences.",
   "requires": ["pi.chrome", "pi.preferences"]

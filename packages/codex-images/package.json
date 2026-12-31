@@ -1,6 +1,6 @@
 {
   "name": "@trongthanh/pi-roam-codex-images",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sign in to Codex Images without adding chat models, then generate and preview images in Pi Roam chat.",
   "keywords": [
     "pi-roam-plugin"

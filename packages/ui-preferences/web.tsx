@@ -34,6 +34,7 @@ const messages = typographyPlugin.messages({
 		chatHint: "Message prose in the transcript. The default follows the UI font; code stays monospace.",
 		chatSize: "Chat text size",
 		chatSizeHint: "Message text in the transcript. This preference is shared across your devices.",
+		normalChatSize: "Normal (default)",
 		small: "Small",
 		large: "Large",
 		"extra-large": "Extra large",
@@ -103,7 +104,7 @@ function ChatSizePicker(props: PreferenceControlProps) {
 	const { t } = useMessages(messages);
 	const [value, onPick] = usePreference(CHAT_TEXT_SIZE);
 	return <PreferenceChoice {...props} value={value} onPick={onPick} options={[
-		{ value: "default", label: t("default") },
+		{ value: "default", label: t("normalChatSize") },
 		...CHAT_TEXT_SIZES.map((size) => ({ value: size, label: t(size) })),
 	]} />;
 }

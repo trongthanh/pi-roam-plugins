@@ -4,11 +4,27 @@ A monorepo of custom plugins for [Pi Roam](https://pi.dev/roam).
 
 | Plugin | What it does |
 | --- | --- |
-| [Anthropic OAuth](packages/anthropic-oauth/) | Sign in to Claude in Roam and stream chat through CLIProxyAPI. **Not tested with a live account.** |
 | [Codex Images](packages/codex-images/) | Generate and preview PNGs in Roam chat with a ChatGPT subscription, without adding duplicate GPT chat models. |
 | [Pi Roam QoL](packages/qol/) | Copy paths from the Files pane and preview image attachments before sending. |
 | [OpenTelemetry](packages/telemetry/) | Send agent usage to Claude Code's OpenTelemetry endpoint under the same metric names. Off by default; turn it on per project. |
 | [UI Preferences](packages/ui-preferences/) | Choose UI, code and chat fonts and a light/dark syntax palette in Preferences. |
+
+## Plugin names
+
+The table above shows display titles. Each folder under `packages/` has an npm
+name of the form `@trongthanh/pi-roam-<folder>`. Pi Roam uses the separate,
+stable ID declared in `plugin.json` and repeated in `plugin.ts`:
+
+| Folder | Pi Roam ID |
+| --- | --- |
+| `codex-images` | `trongthanh.codex-images` |
+| `qol` | `trongthanh.qol` |
+| `telemetry` | `trongthanh.telemetry` |
+| `ui-preferences` | `trongthanh.ui-preferences` |
+
+For new plugins, use `trongthanh.<folder>` with a kebab-case folder name. Keep
+existing IDs stable: Pi Roam uses them to identify plugins and namespace persisted
+settings and kinds.
 
 ## Install
 

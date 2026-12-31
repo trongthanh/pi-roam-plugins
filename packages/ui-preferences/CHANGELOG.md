@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2]
+
+- Label the default Chat text size option “Normal (default)”.
+
+## [0.3.1]
+
+- Rename the Pi Roam plugin ID to `trongthanh.ui-preferences`. Saved preferences under the previous ID are not migrated.
+
 ## [0.3.0]
 
 - Add an account-wide Chat text size preference for sent and received messages. Choose Small, Large, or Extra large, or keep Pi Roam’s default. The setting applies on desktop and mobile without resizing the composer or menus.
