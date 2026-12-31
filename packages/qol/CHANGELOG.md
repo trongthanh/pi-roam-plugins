@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0]
+
+- Continue a draft on another device: a session's unsent text, mentions and uploaded files now follow you between your browsers.
+
 ## [0.3.0]
 
 - Add an **Unread** Inbox tab, between **Waiting for me** and **History**, for recently finished or stopped agent runs you haven’t checked. The Inbox badge adds unread sessions to waiting requests.

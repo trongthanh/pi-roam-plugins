@@ -35,6 +35,25 @@ and ICO. This doesn't change the upload or what gets sent. The strip uses the
 composer's draft value and places its UI in the existing composer header;
 changes to the composer's markup may require an update.
 
+## Drafts on every device
+
+Start a prompt in a session on one device and continue it on another: attach a
+photo on your phone, then type on your desktop, or the other way round. Text,
+mentions, quotes, long pastes and uploaded files follow you as you write. Sending
+or clearing the prompt clears it everywhere.
+
+- If two devices change different parts of a draft, both changes are kept. If
+  they change the same part, you get both versions, one below the other.
+- A file appears on your other devices once its upload finishes. While one is
+  uploading, or its upload has failed, the draft doesn't sync on that device.
+- Only prompts in an existing session sync. On the new-session screen, Pi Roam
+  keeps the draft and its files in the browser until you send the first message.
+- Drafts over about 200,000 characters stay on their device.
+
+Pi Roam itself keeps drafts only in each browser. This feature also saves them on
+your Pi server, per person and conversation; other people using the session can't
+see yours through it. They are deleted with the session or person.
+
 ## Unread Inbox
 
 Open **Inbox → Unread** to see sessions with a new finished answer or an
@@ -53,5 +72,5 @@ Inbox tab extension slot, so markup changes may require an update.
 ## Development
 
 From the repository root, run `npm run test:page -w packages/qol` to exercise
-image attachments and the Inbox with Chrome or Chromium. The browser tests
+image attachments, draft sync and the Inbox with Chrome or Chromium. The browser tests
 are ES modules (`.js` under this package's `"type": "module"`).
