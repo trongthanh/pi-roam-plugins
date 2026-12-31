@@ -1,0 +1,87 @@
+/* Reuse Elanor's palette ramps, not its status, brand, or syntax tokens. */
+:root[data-tt-accent]:not([data-tt-accent="default"]) {
+	--semantic-color-background-fill-primary: var(--tt-accent-600);
+	--semantic-color-background-fill-primary-hover: light-dark(var(--tt-accent-640), var(--tt-accent-580));
+	--semantic-color-background-fill-primary-active: light-dark(var(--tt-accent-680), var(--tt-accent-560));
+	--semantic-color-background-fill-selected: var(--tt-accent-500);
+	--semantic-color-background-fill-selected-hover: light-dark(var(--tt-accent-540), var(--tt-accent-460));
+	--semantic-color-background-fill-selected-active: light-dark(var(--tt-accent-580), var(--tt-accent-420));
+	--semantic-color-focus-halo: color-mix(in oklab, var(--semantic-color-focus-ring), transparent 55%);
+	--semantic-color-focus-ring: light-dark(var(--tt-accent-500), var(--tt-accent-400));
+	--semantic-color-text-link: light-dark(var(--tt-accent-600), var(--tt-accent-300));
+	accent-color: var(--semantic-color-background-fill-selected);
+}
+
+/* Elanor draws the account link as a tertiary button with information colors.
+ * Remap those tokens only on this control, not on informational notices elsewhere. */
+:root[data-tt-accent] [data-account] {
+	--semantic-color-text-information: var(--semantic-color-text-link);
+	--semantic-color-background-fill-ghost-hover: color-mix(in oklab, var(--semantic-color-text-link) 8%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in oklab, var(--semantic-color-text-link) 14%, transparent);
+}
+
+.tt-accent-picker {
+	min-inline-size: 0;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	text-align: end;
+}
+
+.tt-accent-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+.tt-accent-swatch {
+	display: grid;
+	place-items: center;
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+	cursor: pointer;
+}
+
+.tt-accent-swatch input {
+	appearance: none;
+	box-sizing: border-box;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	margin: 0;
+	border: 1px solid var(--semantic-color-border-secondary, currentColor);
+	border-radius: 50%;
+	background-clip: content-box;
+	cursor: inherit;
+}
+
+.tt-accent-swatch input:checked {
+	padding: 2px;
+	border: 2px solid currentColor;
+}
+
+.tt-accent-swatch input:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+	/* Take the full row instead of squeezing the palette into the kit’s trailing column. */
+	:root [data-tt-accent-row][data-iconless] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.tt-accent-picker {
+		margin-inline-end: auto;
+		text-align: start;
+	}
+
+	.tt-accent-swatches {
+		justify-content: flex-start;
+	}
+}
+
+@media (forced-colors: active) {
+	.tt-accent-swatch input {
+		appearance: auto;
+	}
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0]
+
+- Add an account-wide Accent color picker with swatches from Earendil’s design system. Accents follow Pi Roam’s light and dark appearance.
+- Lay out accent swatches horizontally below the setting label on small screens, wrapping as needed.
+- Apply the selected accent to the top-bar account button without recoloring informational notices.
+- Place Chat font directly below UI font.
+
 ## [0.3.2]
 
 - Label the default Chat text size option “Normal (default)”.

@@ -1,5 +1,5 @@
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { pageHold, useHeld, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, pageHold, useAction, useHeld, useMessages, useRegistry, ValueRow } from "@earendil-works/pi-roam/v1/web";
 import { HostNeedsSeparateBar } from "@earendil-works/pi-roam/v1/web/chrome";
 import {
 	PreferenceChoice,
@@ -7,7 +7,7 @@ import {
 	preferenceView,
 	usePreference,
 } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useLayoutEffect } from "react";
+import { useId, useLayoutEffect } from "react";
 import {
 	fontOptions,
 	fontStack,
@@ -19,13 +19,21 @@ import {
 	UI_FONTS,
 } from "./font-catalog.ts";
 import { LocalFonts } from "./font-inventory.ts";
-import { CHAT_FONT, CHAT_TEXT_SIZE, CHAT_TEXT_SIZES, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_FONT } from "./preferences.ts";
+import { ACCENT_COLORS, CHAT_FONT, CHAT_TEXT_SIZE, CHAT_TEXT_SIZES, MONO_FONT, SYNTAX, SYNTAX_PALETTES, UI_ACCENT, UI_FONT } from "./preferences.ts";
 import { typographyPlugin } from "./plugin.ts";
+import "./accent.css";
 import "./typography.css";
 
 const messages = typographyPlugin.messages({
 	en: {
 		group: "UI Preferences",
+		accent: "Accent color",
+		accentHint: "Buttons, links, focus rings and selected controls.",
+		"calamine-blue": "Calamine Blue",
+		"turquoise-green": "Turquoise Green",
+		"cream-yellow": "Cream Yellow",
+		"coral-red": "Coral Red",
+		"amethyst-violet": "Amethyst Violet",
 		ui: "UI font",
 		uiHint: "Menus, buttons and the chat input.",
 		mono: "Monospace font",
@@ -66,6 +74,55 @@ function useLocalFonts() {
 function useProseFontOptions(current: UiFont | "default") {
 	const { enabled, inventory } = useLocalFonts();
 	return fontOptions(UI_FONTS, UI_FONT_IDS, enabled ? inventory.ui : ["sf-display"], current);
+}
+
+const accentOptions = ["default", ...ACCENT_COLORS] as const;
+const accentShades = [300, 400, 420, 460, 500, 540, 560, 580, 600, 640, 680] as const;
+
+function AccentPicker({ label, description }: PreferenceControlProps) {
+	const { t } = useMessages(messages);
+	const [value, onPick] = usePreference(UI_ACCENT);
+	const action = useAction();
+	const group = useId();
+	return <>
+		<ValueRow data={{ "data-tt-accent-row": "" }} label={label} description={description} control={
+			<fieldset className="tt-accent-picker" aria-label={label}>
+				<div className="tt-accent-swatches">
+					{accentOptions.map((color) => (
+						<label className="tt-accent-swatch" key={color} title={t(color)}>
+							<input
+								type="radio"
+								name={group}
+								aria-label={t(color)}
+								checked={color === value}
+								onChange={() => void action.overlap((ctx) => onPick(color, ctx))}
+								style={{ backgroundColor: `var(--primitive-color-${color === "default" ? "cerulian-blue" : color})` }}
+							/>
+						</label>
+					))}
+				</div>
+				{t(value)}
+			</fieldset>
+		} />
+		{action.error === undefined ? null : <li><ErrorLine text={action.error} /></li>}
+	</>;
+}
+
+function AccentHold() {
+	const [accent] = usePreference(UI_ACCENT);
+	useLayoutEffect(() => {
+		if (accent === "default") return;
+		const root = document.documentElement;
+		for (const shade of accentShades) {
+			root.style.setProperty(`--tt-accent-${shade}`, `var(--primitive-color-${accent}-${shade})`);
+		}
+		root.setAttribute("data-tt-accent", accent);
+		return () => {
+			root.removeAttribute("data-tt-accent");
+			for (const shade of accentShades) root.style.removeProperty(`--tt-accent-${shade}`);
+		};
+	}, [accent]);
+	return null;
 }
 
 function UiPicker(props: PreferenceControlProps) {
@@ -152,7 +209,15 @@ function TypographyHold() {
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 	pageHold(self, TypographyHold);
+	pageHold(self, AccentHold);
 	const group = messages.message("group");
+	preferenceView(self, {
+		group,
+		preference: UI_ACCENT,
+		title: messages.message("accent"),
+		description: messages.message("accentHint"),
+		component: AccentPicker,
+	});
 	preferenceView(self, {
 		group,
 		preference: UI_FONT,
@@ -162,17 +227,17 @@ export default defineFacet((_host, self) => {
 	});
 	preferenceView(self, {
 		group,
-		preference: MONO_FONT,
-		title: messages.message("mono"),
-		description: messages.message("monoHint"),
-		component: MonoPicker,
-	});
-	preferenceView(self, {
-		group,
 		preference: CHAT_FONT,
 		title: messages.message("chat"),
 		description: messages.message("chatHint"),
 		component: ChatPicker,
+	});
+	preferenceView(self, {
+		group,
+		preference: MONO_FONT,
+		title: messages.message("mono"),
+		description: messages.message("monoHint"),
+		component: MonoPicker,
 	});
 	preferenceView(self, {
 		group,

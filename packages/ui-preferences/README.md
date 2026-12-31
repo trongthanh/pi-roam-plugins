@@ -4,11 +4,14 @@ Open the account menu, choose **Your preferences → Preferences**, and find **U
 
 | Setting | Plugin default | Other choices |
 | --- | --- | --- |
+| Accent color | Pi Roam default | Calamine Blue, Turquoise Green, Cream Yellow, Coral Red, Amethyst Violet |
 | UI font | SF Pro Display | Niphra Sans (Default), curated installed fonts in the local desktop app |
-| Monospace font | SF Mono | Niphra Mono (Default), installed fixed-width families in the local desktop app |
 | Chat font | Inherit UI Font (current UI font name) | Same curated installed families as the UI font |
+| Monospace font | SF Mono | Niphra Mono (Default), installed fixed-width families in the local desktop app |
 | Chat text size | Normal (default) | Small (0.875 rem), Large (1.125 rem), Extra large (1.25 rem) |
 | Syntax theme | Dracula-inspired | GitHub-inspired, Solarized-inspired, Catppuccin, One Dark-inspired, Pi Roam default |
+
+Accent swatches use Earendil’s design tokens. On small screens the palette wraps below the setting label. The selected color follows Pi Roam’s light/dark appearance and applies to the top-bar account button, primary buttons, links, focus rings and selected controls. Status colors and syntax highlighting are unchanged.
 
 The syntax palettes follow Pi Roam's own light/dark appearance. Dracula-inspired pairs Alucard with Dracula, Catppuccin pairs Latte with Mocha, and One Dark-inspired pairs One Light with One Dark. The colors are adapted for contrast on Pi Roam's backgrounds. They recolor highlighted code blocks, tool steps, diffs and other surfaces that use Elanor's code tokens, without changing the surrounding UI or how languages are tokenized. The chat input uses the UI font. The chat font and text size settings apply to sent and received message prose on desktop and mobile, while code remains monospace. Neither setting changes the native terminal's rendering or the content of embedded apps/widgets.
 
@@ -31,3 +34,5 @@ Requires Pi Roam 1.12 or newer in the 1.x series. Add this package folder from t
 ## Development
 
 From this package run `npm run check` and `npm test` after installing workspace dependencies. This plugin uses Pi Roam's preference API and stylesheet tokens, not patches to Pi Roam. The user-text selector targets the current Elanor Message.Text class prefix; verify it after a major UI upgrade.
+
+From the repository root, run `node --test packages/ui-preferences/test/accent-layout.browser.test.js` to check the mobile palette in Chromium. Set `CHROMIUM_BIN` if Chrome or Chromium is not on the test runner’s search path.

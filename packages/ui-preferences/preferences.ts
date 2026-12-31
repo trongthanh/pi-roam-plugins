@@ -2,6 +2,17 @@ import { oneOf, str, union } from "@earendil-works/pi-roam/v1";
 import { LOCAL_MONO_PATTERN, MONO_FONT_IDS, UI_FONT_IDS, type UiFont } from "./font-catalog.ts";
 import { typographyPlugin } from "./plugin.ts";
 
+// These IDs match the shared chromatic primitive ramps in Earendil's design tokens.
+// Cerulian Blue is already represented by Pi Roam's default.
+export const ACCENT_COLORS = ["calamine-blue", "turquoise-green", "cream-yellow", "coral-red", "amethyst-violet"] as const;
+export type AccentColor = (typeof ACCENT_COLORS)[number];
+
+export const UI_ACCENT = typographyPlugin.preference<"default" | AccentColor>("ui-accent", {
+	version: 1,
+	schema: oneOf("default", ...ACCENT_COLORS),
+	default: "default",
+});
+
 export const UI_FONT = typographyPlugin.preference<"default" | UiFont>("ui-font", {
 	version: 1,
 	schema: oneOf("default", ...UI_FONT_IDS),
