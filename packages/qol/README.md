@@ -35,8 +35,23 @@ and ICO. This doesn't change the upload or what gets sent. The strip uses the
 composer's draft value and places its UI in the existing composer header;
 changes to the composer's markup may require an update.
 
+## Unread Inbox
+
+Open **Inbox → Unread** to see sessions with a new finished answer or an
+unchecked stopped main run, newest activity first, from the last seven days.
+The list shows at most one row per session. Open the session to check its run:
+finished answers use Pi Roam's normal transcript read marks, and a stopped run
+clears when you open its main chat in the foreground. **Unread** sits
+between the native **Waiting for me** and **History** tabs (**History** shows
+once you have some). The Inbox badge counts unread sessions plus
+waiting requests.
+
+This feature uses the session summaries Pi Roam publishes. A run with no final
+answer is listed only if the session reports it as stopped. Pi Roam 1.12 has no
+Inbox tab extension slot, so markup changes may require an update.
+
 ## Development
 
 From the repository root, run `npm run test:page -w packages/qol` to exercise
-attachments in the real composer with Chrome or Chromium. The browser test is
-an ES module (`.js` under this package's `"type": "module"`).
+image attachments and the Inbox with Chrome or Chromium. The browser tests
+are ES modules (`.js` under this package's `"type": "module"`).

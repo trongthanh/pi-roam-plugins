@@ -1,7 +1,7 @@
 {
   "name": "@trongthanh/pi-roam-qol",
-  "version": "0.2.0",
-  "description": "Copy paths from the Files pane and preview image attachments in the composer.",
+  "version": "0.3.0",
+  "description": "Copy file paths, preview image attachments, and find unread agent runs in the Inbox.",
   "keywords": [
     "pi-roam-plugin"
   ],

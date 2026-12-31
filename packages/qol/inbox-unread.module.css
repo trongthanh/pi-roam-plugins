@@ -1,0 +1,121 @@
+/* Our row (Waiting, Unread, History) stands in for the native heading or tab row, which stays mounted to be pressed. */
+.tabs ~ h3,
+.tabs ~ * > h3:has([role="tablist"]),
+.tabs[data-qol-inbox-tab="unread"] ~ * {
+  display: none;
+}
+
+/* Base UI keeps a closing panel for a moment; the list replacing it would jump under the pointer. */
+.tabs:not([data-qol-inbox-tab="unread"]) .panel {
+  display: none;
+}
+
+/* The tabs already draw the rule above the list. */
+.tabs ~ * > ul:first-child {
+  border-block-start: 0;
+}
+
+/* The native Inbox's tab metrics (coding/inbox.module.css). */
+.tabList {
+  --tab-inset: var(--semantic-dimension-space-padding-small);
+  --tab-start: var(--semantic-dimension-space-padding-medium);
+  margin-inline: calc(-1 * var(--tab-inset));
+  margin-block: calc(-1 * var(--tab-start)) calc(-1 * var(--semantic-dimension-space-padding-x-small));
+  gap: 0;
+}
+
+@media (width < 48rem) {
+  .tabList {
+    --tab-start: var(--semantic-dimension-space-padding-xx-large);
+  }
+}
+
+.tabList [role="tab"],
+.tabList [role="tab"]:focus-visible {
+  color: inherit;
+  font: inherit;
+  margin-inline: 0;
+  padding-block: var(--tab-start)
+    calc(var(--semantic-dimension-space-padding-x-small) + var(--semantic-dimension-space-gap-x-small));
+  padding-inline: calc(var(--semantic-dimension-space-control-gap-x-large) / 2);
+}
+
+.tabList [role="tab"]:first-child {
+  padding-inline-start: var(--tab-inset);
+}
+
+.tabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-dimension-space-gap-small);
+}
+
+.tabCount {
+  min-inline-size: var(--semantic-dimension-size-icon);
+  padding-inline: var(--semantic-dimension-space-padding-small);
+  border-radius: 1em;
+  color: var(--semantic-color-text-on-primary-fill);
+  background: var(--semantic-color-background-fill-primary-information);
+  font: var(--semantic-typography-ui-secondary);
+  text-align: center;
+}
+
+.panel {
+  padding-inline: var(--semantic-dimension-space-padding-small, 0.5rem);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.list a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.65rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.list a:hover strong {
+  text-decoration: underline;
+}
+
+.list a span {
+  color: var(--semantic-color-text-secondary);
+  font-size: 0.85em;
+}
+
+:global([data-coding-inbox-entry]):has(> .badge) {
+  position: relative;
+}
+
+:global([data-coding-inbox-entry]):has(> .badge[data-qol-combined]) :global([data-coding-inbox-badge]) {
+  display: none;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -2px;
+  min-inline-size: 0.9rem;
+  padding-inline: 0.2rem;
+  border-radius: 1rem;
+  color: var(--semantic-color-text-on-primary-fill, white);
+  background: var(--semantic-color-background-fill-primary-information, #2563eb);
+  text-align: center;
+  font: 600 0.65rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* The shared phone menu's icon is a direct child; its badge stays on the row. */
+:global([data-coding-inbox-entry]):has(> svg) > .badge {
+  position: static;
+}

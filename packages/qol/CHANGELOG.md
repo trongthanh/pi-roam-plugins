@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.0]
+
+- Add an **Unread** Inbox tab, between **Waiting for me** and **History**, for recently finished or stopped agent runs you haven’t checked. The Inbox badge adds unread sessions to waiting requests.
+
 ## [0.2.0]
 
 - Show image thumbnails above the composer in draft order. Click an image thumbnail or badge to open the landed image in the File pane, or preview a local image while it waits to upload.
