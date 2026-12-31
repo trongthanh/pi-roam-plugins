@@ -1,0 +1,51 @@
+/* The below-slot anchor is only used to find the panel; don't give it a row. */
+:global([data-composer-below]):has(:global([data-qol-image-anchor])):not(:has(> * > :not(:global([data-qol-image-anchor])))) {
+  display: none;
+}
+
+.strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem;
+}
+
+.tile {
+  flex: none;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--semantic-color-border-neutral, GrayText);
+  border-radius: 0.5rem;
+  background: var(--semantic-color-background-fill-neutral, Canvas);
+  color: inherit;
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.tile img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.dialog {
+  max-inline-size: 92vw;
+  max-block-size: 92dvh;
+  border-radius: 0.5rem;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.dialog img {
+  display: block;
+  max-inline-size: 85vw;
+  max-block-size: 78dvh;
+  margin-block-start: 0.5rem;
+  object-fit: contain;
+}

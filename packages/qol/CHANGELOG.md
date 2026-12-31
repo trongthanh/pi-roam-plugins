@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0]
+
+- Show image thumbnails above the composer in draft order. Click an image thumbnail or badge to open the landed image in the File pane, or preview a local image while it waits to upload.
+
 ## [0.1.0]
 
 - Add **Copy Path** to the Files pane. Copy the current folder or highlighted file's full path to the clipboard without modifying Pi Roam's built-in Files plugin.

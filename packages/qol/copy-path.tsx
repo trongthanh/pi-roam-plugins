@@ -1,20 +1,10 @@
 import { IconButton } from "@earendil-works/elanor-react";
-import { type FacetSelf, Translations } from "@earendil-works/pi-roam/v1";
+import type { FacetSelf } from "@earendil-works/pi-roam/v1";
 import { CheckIcon, ErrorIcon, Menu, pageHold, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { qolPlugin } from "./plugin.ts";
+import { messages } from "./messages.ts";
 import styles from "./copy-path.module.css";
-
-const messages = qolPlugin.messages({
-  en: {
-    copyPath: "Copy path",
-    copyFolder: "Copy folder path",
-    copyFile: "Copy file path",
-    copied: "Path copied",
-    failed: "Couldn't copy the path. Check clipboard permissions.",
-  },
-});
 
 // pi.files has no menu contribution slot. Use its own DOM markers so the
 // control sits alongside the native menu without replacing the browser.
@@ -139,6 +129,5 @@ function CopyIcon() {
 }
 
 export function addCopyPath(self: FacetSelf): void {
-  self.contribute(Translations, messages.translations);
   pageHold(self, CopyPaths);
 }

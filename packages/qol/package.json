@@ -1,13 +1,15 @@
 {
   "name": "@trongthanh/pi-roam-qol",
-  "version": "0.1.0",
-  "description": "Quality-of-life improvements for Pi Roam, starting with copying paths from the Files pane.",
+  "version": "0.2.0",
+  "description": "Copy paths from the Files pane and preview image attachments in the composer.",
   "keywords": [
     "pi-roam-plugin"
   ],
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:page": "node --import @earendil-works/pi-roam/v1/testing/register --test test/*.browser.test.js",
     "check": "tsc --noEmit && pi-roam plugin check"
   },
   "peerDependencies": {

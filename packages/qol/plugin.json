@@ -1,8 +1,8 @@
 {
   "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
   "name": "trongthanh.qol",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Pi Roam QoL",
-  "description": "Quality-of-life improvements for Pi Roam, starting with copying paths from the Files pane.",
-  "requires": ["pi.files", "pi.chrome"]
+  "description": "Copy paths from the Files pane and preview image attachments in the composer.",
+  "requires": ["pi.files", "pi.chrome", "pi.transcript"]
 }
