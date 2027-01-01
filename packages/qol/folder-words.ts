@@ -10,6 +10,22 @@ function cutMiddle(text: string, max: number): string {
   return letters.slice(0, head).join("") + CUT + letters.slice(letters.length - (max - 1 - head)).join("");
 }
 
+/** The longest form of `path` (`shortFolder`) that `fits`, between `least` and `most` characters; none when none does. */
+export function fittingFolder(path: string, fits: (words: string) => boolean, least: number, most: number): string | undefined {
+  let found: string | undefined;
+  let low = least;
+  let high = Math.min(most, Math.max(Array.from(path).length, least));
+  while (low <= high) {
+    const max = Math.floor((low + high) / 2);
+    const words = shortFolder(path, max);
+    if (fits(words)) {
+      found = words;
+      low = max + 1;
+    } else high = max - 1;
+  }
+  return found;
+}
+
 /**
  * Folder path `path` (full, or from home: `~/…`) in about `max` characters: whole names go from its middle, so its start
  * and the folder's own name stay (`~/…/pi-roam-plugins`), then as many of the names before it as fit. A name too long

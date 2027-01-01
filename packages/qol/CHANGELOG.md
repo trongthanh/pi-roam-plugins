@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0]
+
+- Show the folder a session works in beside the computer icon under its composer, as much of the path as the row has room for. Press it, or the icon, to change the folder.
+
 ## [0.6.0]
 
 - On the new-session screen, show the project's folder in place of **Change folder**, shortened in its middle when it is long. Pressing it still opens the folder picker.

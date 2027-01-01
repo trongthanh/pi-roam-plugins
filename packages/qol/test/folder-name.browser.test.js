@@ -10,7 +10,7 @@ import { DESKTOP, openPage, owner, PHONE, thingsStore } from "@earendil-works/pi
 
 const name = "[data-coding-start-change-folder] [data-qol-start-folder]";
 
-test("the new-session screen names the project's folder and still opens the picker", { timeout: 60_000 }, async () => {
+test("the folder shows on the new-session screen and under a session's composer, and opens the picker", { timeout: 60_000 }, async () => {
   const ctx = withAbortSignal(AbortSignal.timeout(50_000), BACKGROUND_CONTEXT);
   const page = await openPage({ plugins: [fileURLToPath(new URL("../", import.meta.url))], as: owner, viewport: DESKTOP,
     ownServer: "Makes a project in a folder of its own" }, ctx);
@@ -39,6 +39,32 @@ test("the new-session screen names the project's folder and still opens the pick
     await browser.click("[data-coding-start-change-folder]");
     await browser.wait(`document.querySelector('[role=dialog] input, [role=dialog] [role=combobox]')`);
     if (process.env.SHOT) await browser.screenshot(`${process.env.SHOT}-picker.png`);
+    await browser.escape();
+
+    // In a session: the folder beside the icon under the composer, as much of it as the row has room for.
+    const session = await things.makeWorkspace({ workspace: project, kind: "pi.sessions.session", name: "In a folder",
+      input: { model: null, location: { kind: "folder", location: { machine: device, folder } } }, by: { kind: "person", person: page.as.person } }, ctx);
+    await page.open(`/at/w/${session}?from=pi.coding.app`);
+    const beside = "[data-composer-footer] [data-qol-footer-folder]";
+    const shown = `document.querySelector('${beside}:not([hidden])')`;
+    const apart = `document.querySelector('${beside}').getBoundingClientRect().left >= document.querySelector('[data-composer-footer] [data-sessions-location] svg').getBoundingClientRect().right`;
+    const oneLine = `(() => { const row = document.querySelector('[data-composer-footer]'); const tops = Array.from(row.children, (part) => part.getBoundingClientRect()).filter((box) => box.width > 0);
+      return tops.every((box) => box.top < tops[0].bottom) && row.scrollWidth <= row.clientWidth + 1; })()`;
+    await browser.wait(`${shown}?.textContent.endsWith('a-rather-long-client-name/agentic-reel')`);
+    assert.ok(await browser.evaluate(oneLine));
+    assert.ok(await browser.evaluate(apart));
+    if (process.env.SHOT) await browser.screenshot(`${process.env.SHOT}-footer.png`);
+    await browser.size({ width: 800, height: 800, phone: false });
+    await browser.wait(`${shown}?.textContent.includes('…')`);
+    assert.ok(await browser.evaluate(oneLine));
+    if (process.env.SHOT) await browser.screenshot(`${process.env.SHOT}-footer-narrow.png`);
+    await browser.size(PHONE);
+    await browser.wait(`document.querySelector('${beside}')?.getClientRects().length === 0`);
+    if (process.env.SHOT) await browser.screenshot(`${process.env.SHOT}-footer-phone.png`);
+    await browser.size(DESKTOP);
+    await browser.wait(`${shown}?.getClientRects().length`);
+    await browser.click(beside);
+    await browser.wait(`document.querySelector('[role=dialog] input, [role=dialog] [role=combobox]')`);
     assert.deepEqual(browser.errors, []);
   } finally {
     await page.close(BACKGROUND_CONTEXT);

@@ -1,12 +1,10 @@
-import { type FacetSelf, fromHome, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { Files } from "@earendil-works/pi-roam/v1/files";
-import { useHeld, useMessages, useThings } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
+import type { FacetSelf, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useNearestDefaults } from "@earendil-works/pi-roam/v1/web/sessions";
 import { type ComposerButtonProps, composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useFolder } from "./folder.ts";
 import { shortFolder } from "./folder-words.ts";
 import styles from "./folder-name.module.css";
 import { messages } from "./messages.ts";
@@ -47,18 +45,9 @@ function DefaultFolder({ button, workspace }: { readonly button: HTMLElement; re
   const { t } = useMessages(messages);
   const nearest = useNearestDefaults(workspace);
   const choice = nearest.kind === "ready" ? nearest.defaults?.location : undefined;
-  const devices = useThings(workspace, { kind: ThisDevice });
-  const machines = useMachines(workspace);
-  // This device implements the machine interface: its thing's id is a machine's.
-  const device = devices.kind === "ready" ? devices.rows[0]?.thing as MachineId | undefined : undefined;
-  const folder = choice?.kind === "folder" ? choice.location : undefined;
-  const files = useHeld(Files, folder && { workspace, machine: folder.machine }, ["home"]);
-  if (choice === undefined || device === undefined || (folder && files.kind === "loading")) return null;
-  const home = files.kind === "ready" ? files.held.data.home : undefined;
-  if (files.kind === "ready" && home === undefined) return null;
-  const path = folder && ((home?.kind === "found" ? fromHome(folder.folder, home.home) : undefined) ?? folder.folder);
-  const at = folder?.machine ?? (choice?.kind === "scratch" ? choice.machine : device);
-  const machine = at === device || machines.kind !== "ready" ? undefined : machines.rows.find((row) => row.machine === at)?.name;
+  const folder = useFolder(workspace, choice?.kind === "folder" ? choice.location : undefined, choice?.kind === "scratch" ? choice.machine : undefined);
+  if (choice === undefined || folder === undefined) return null;
+  const { path, machine } = folder;
   const words = path === undefined ? t("scratchFolder") : shortFolder(path, DEFAULTS_ROOM);
   return createPortal(
     <span className={styles.name} data-qol-start-folder={path ?? ""}>

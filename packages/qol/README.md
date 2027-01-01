@@ -29,6 +29,13 @@ work in where Pi Roam shows **Change folder**. A long path loses its middle
 for the whole path. Press it to pick another folder, as before. Pi Roam 1.12 has
 no extension slot here, so markup changes may require an update.
 
+## Folder under the composer
+
+In a session, the folder the agent works in stands beside the computer icon under
+the composer. It takes only the room the row has to spare: a long path loses its
+middle, and where there is no room, and on a phone, only the icon shows, with the
+path on hover as before. Press the path or the icon to change the folder.
+
 ## Image attachment previews
 
 Paste or attach images to a prompt to see a strip of thumbnails above the
@@ -111,5 +118,5 @@ Inbox tab extension slot, so markup changes may require an update.
 ## Development
 
 From the repository root, run `npm run test:page -w packages/qol` to exercise
-image attachments, draft sync, the folder name, undo and the Inbox with Chrome or Chromium. The browser tests
+image attachments, draft sync, the folder names, undo and the Inbox with Chrome or Chromium. The browser tests
 are ES modules (`.js` under this package's `"type": "module"`).

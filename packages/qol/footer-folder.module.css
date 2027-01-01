@@ -1,0 +1,32 @@
+/* The look of the figures beside it: tertiary text, filled under a pointer. */
+.folder {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--semantic-dimension-radius-small);
+  background: none;
+  color: var(--semantic-color-text-secondary);
+  font: var(--semantic-typography-ui-tertiary);
+  letter-spacing: var(--semantic-typography-ui-tertiary-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.folder[hidden] {
+  display: none;
+}
+
+/* Pi Roam's phone layout: the icon alone. */
+@media (width < 48rem) {
+  .folder {
+    display: none;
+  }
+}
+
+.folder:hover {
+  color: var(--semantic-color-text-primary);
+}
+
+.folder:focus-visible {
+  outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
