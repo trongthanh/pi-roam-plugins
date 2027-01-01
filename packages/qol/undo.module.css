@@ -1,0 +1,125 @@
+/* The line under the reader's own messages takes over from the time inside the bubble. */
+[data-transcript-user="own"]:has(> .host) *:has(> time):not(.host *) {
+  display: none;
+}
+
+/* The room the bubble's last line keeps for that time. */
+[data-transcript-user="own"]:has(> .host) :is(p, ul, ol, li, div)::after {
+  content: none !important;
+}
+
+/* Below the bubble, across the message's columns, its last icon ending where the bubble does. */
+.host {
+  grid-column: 1 / -1;
+  margin-block-start: var(--semantic-dimension-space-gap-x-small);
+}
+
+/* Parts of this plugin that draw nothing under the composer leave no gap there. */
+:global([data-composer-below]):not(:has(> * > :not([hidden]))) {
+  display: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--semantic-dimension-space-gap-small);
+  color: var(--semantic-color-text-secondary);
+  font: var(--semantic-typography-ui-tertiary);
+}
+
+/* Shown while the message is pointed at or holds the keyboard's focus; its room stays, so nothing in the chat moves. */
+.line {
+  opacity: 0;
+  transition: opacity var(--semantic-transition-fade-content-duration)
+    var(--semantic-transition-fade-content-timing-function);
+}
+
+.line:focus-within {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  [data-transcript-user="own"]:hover > .host .line {
+    opacity: 1;
+  }
+}
+
+/* Without a pointer to hover with, a tap on the message shows it. Until then its buttons can't be hit unseen. */
+@media (hover: none) {
+  .host:not([data-shown]) .line {
+    pointer-events: none;
+  }
+
+  .host[data-shown] .line {
+    opacity: 1;
+  }
+}
+
+.line button {
+  color: var(--semantic-color-icon-secondary);
+}
+
+.line svg {
+  inline-size: var(--semantic-dimension-size-x-small);
+  block-size: var(--semantic-dimension-size-x-small);
+}
+
+.popup {
+  inline-size: min(32rem, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-dimension-space-gap-large);
+  padding: var(--semantic-dimension-space-padding-large);
+}
+
+.head,
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.buttons {
+  justify-content: flex-end;
+  gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.says {
+  margin: 0;
+  color: var(--semantic-color-text-secondary);
+}
+
+.files {
+  max-block-size: 30vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font: var(--semantic-typography-code-secondary);
+}
+
+.files li {
+  display: flex;
+  gap: var(--semantic-dimension-space-gap-medium);
+  overflow-wrap: anywhere;
+}
+
+.files [data-touched] {
+  color: var(--semantic-color-text-secondary);
+}
+
+.files em {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.revert {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.revert[data-disabled] {
+  color: var(--semantic-color-text-secondary);
+}

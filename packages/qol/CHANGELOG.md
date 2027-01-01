@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.0]
+
+- Point at one of your messages in a chat, or tap it on a touch screen, for how long ago you sent it, **Copy**, and, on the newest one, **Undo**. Undo takes the message and everything after it back out of the chat, can revert the file changes made meanwhile, and puts the message back in the composer to edit and resend.
+- Remove the gap this plugin left under the composer.
+
 ## [0.4.0]
 
 - Continue a draft on another device: a session's unsent text, mentions and uploaded files now follow you between your browsers.

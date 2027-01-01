@@ -4,6 +4,7 @@ import { addDraftSync } from "./draft-sync-view.tsx";
 import { addImagePreviews } from "./image-previews.tsx";
 import { addInboxUnread } from "./inbox-unread-view.tsx";
 import { messages } from "./messages.ts";
+import { addUndo } from "./undo-view.tsx";
 
 export default defineFacet((_host, self) => {
   self.contribute(Translations, messages.translations);
@@ -11,4 +12,5 @@ export default defineFacet((_host, self) => {
   addDraftSync(self);
   addImagePreviews(self);
   addInboxUnread(self);
+  addUndo(self);
 });
