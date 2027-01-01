@@ -21,6 +21,14 @@ anywhere. Pi Roam 1.12 has no Files menu extension slot, so the feature uses the
 pane's existing markup to place the button. A Pi Roam update won't overwrite
 this plugin, but markup changes may require updating the feature.
 
+## Folder on the new-session screen
+
+With a project chosen, the new-session screen names the folder the session will
+work in where Pi Roam shows **Change folder**. A long path loses its middle
+(`~/…/clients/acme/website`) and always keeps the folder's own name; point at it
+for the whole path. Press it to pick another folder, as before. Pi Roam 1.12 has
+no extension slot here, so markup changes may require an update.
+
 ## Image attachment previews
 
 Paste or attach images to a prompt to see a strip of thumbnails above the
@@ -103,5 +111,5 @@ Inbox tab extension slot, so markup changes may require an update.
 ## Development
 
 From the repository root, run `npm run test:page -w packages/qol` to exercise
-image attachments, draft sync, undo and the Inbox with Chrome or Chromium. The browser tests
+image attachments, draft sync, the folder name, undo and the Inbox with Chrome or Chromium. The browser tests
 are ES modules (`.js` under this package's `"type": "module"`).

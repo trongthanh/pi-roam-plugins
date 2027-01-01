@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0]
+
+- On the new-session screen, show the project's folder in place of **Change folder**, shortened in its middle when it is long. Pressing it still opens the folder picker.
+
 ## [0.5.0]
 
 - Point at one of your messages in a chat, or tap it on a touch screen, for how long ago you sent it, **Copy**, and, on the newest one, **Undo**. Undo takes the message and everything after it back out of the chat, can revert the file changes made meanwhile, and puts the message back in the composer to edit and resend.

@@ -7,6 +7,8 @@ export const messages = qolPlugin.messages({
     copyFile: "Copy file path",
     copied: "Path copied",
     failed: "Couldn't copy the path. Check clipboard permissions.",
+    scratchFolder: "Scratch folder",
+    folderOn: (machine: string, folder: string) => `${machine} › ${folder}`,
     draftImages: "Attached images",
     previewImage: (name: string) => `Preview ${name}`,
     loadingImage: "Loading image preview",

@@ -1,7 +1,7 @@
 {
   "name": "@trongthanh/pi-roam-qol",
-  "version": "0.5.0",
-  "description": "Copy file paths, preview image attachments, continue a draft on another device, undo and edit your last message, and find unread agent runs in the Inbox.",
+  "version": "0.6.0",
+  "description": "Copy file paths, preview image attachments, show a new session's folder, continue a draft on another device, undo and edit your last message, and find unread agent runs in the Inbox.",
   "keywords": [
     "pi-roam-plugin"
   ],
