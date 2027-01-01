@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "trongthanh.browser",
+  "version": "1.0.0",
+  "title": "Browser",
+  "description": "A browser beside your session that stays signed in, which agents can use too. Runs Chrome on your Pi's machine, for the Pi's owners.",
+  "icon": "public",
+  "requires": ["pi.transcript", "pi.sign-in", "pi.harness", "pi.environments"]
+}

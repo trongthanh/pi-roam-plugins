@@ -1,0 +1,207 @@
+.pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* The page is sized to the pane, never the pane to the page. */
+  contain: size;
+  padding-block-end: var(--safe-area-inset-bottom, 0px);
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  gap: var(--semantic-dimension-space-gap-xx-small);
+  overflow-x: auto;
+  padding: var(--semantic-dimension-space-padding-xx-small) var(--semantic-dimension-space-padding-x-small) 0;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: flex;
+  flex: 0 1 12rem;
+  align-items: center;
+  min-inline-size: 6rem;
+  padding-inline: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-xx-small);
+  border: 1px solid var(--semantic-color-border-secondary);
+  border-radius: var(--semantic-dimension-radius-small);
+  color: var(--semantic-color-text-secondary);
+}
+
+.tab[data-shown] {
+  border-color: var(--semantic-color-border-primary);
+  color: var(--semantic-color-text-primary);
+}
+
+.tabName {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--semantic-dimension-space-padding-xx-small) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--semantic-dimension-space-gap-x-small);
+  padding: var(--semantic-dimension-space-padding-xx-small) var(--semantic-dimension-space-padding-x-small);
+}
+
+.address {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.address > * {
+  inline-size: 100%;
+}
+
+.mirrored {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+.touchOnly {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touchOnly {
+    display: inline-flex;
+  }
+}
+
+.area {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  overflow: clip;
+  border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+/* Its own shape, as large as fits: another pane may have given the page another size. */
+.page {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  margin: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.page:not([data-drawn]) {
+  visibility: hidden;
+}
+
+/* Over the page's corner and unseen. 16px: a phone zooms in on a smaller field. */
+.field {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  outline: none;
+  pointer-events: none;
+  resize: none;
+}
+
+.area:has(.field:focus-visible) {
+  border-color: var(--semantic-color-border-information);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--semantic-dimension-space-gap-small);
+  padding: var(--semantic-dimension-space-padding-medium);
+  background: var(--semantic-color-background-canvas);
+  color: var(--semantic-color-text-primary);
+  text-align: center;
+}
+
+.cover[data-browser-dialog] {
+  background: var(--semantic-color-background-scrim);
+}
+
+.dialog,
+.choices {
+  border: 1px solid var(--semantic-color-border-secondary);
+  border-radius: var(--semantic-dimension-radius-small);
+  background: var(--semantic-color-background-canvas);
+  color: var(--semantic-color-text-primary);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-dimension-space-gap-small);
+  inline-size: min(100%, 24rem);
+  max-block-size: 100%;
+  padding: var(--semantic-dimension-space-padding-medium);
+  overflow: auto;
+  text-align: start;
+  white-space: pre-wrap;
+}
+
+.answers {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.choices {
+  position: absolute;
+  min-inline-size: 8rem;
+  max-inline-size: 100%;
+  max-block-size: min(100%, 20rem);
+  padding: var(--semantic-dimension-space-padding-xx-small);
+  overflow: auto;
+}
+
+.choices button {
+  display: block;
+  inline-size: 100%;
+  padding: var(--semantic-dimension-space-padding-xx-small) var(--semantic-dimension-space-padding-x-small);
+  border: 0;
+  border-radius: var(--semantic-dimension-radius-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.choices button:disabled,
+.group {
+  color: var(--semantic-color-text-secondary);
+}
+
+.choices button[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.choices button:enabled:hover,
+.choices button:focus {
+  background: var(--semantic-color-fill-selected);
+  outline: none;
+}
+
+.group {
+  padding: var(--semantic-dimension-space-padding-xx-small);
+}

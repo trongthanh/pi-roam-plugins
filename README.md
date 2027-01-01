@@ -4,6 +4,7 @@ A monorepo of custom plugins for [Pi Roam](https://pi.dev/roam).
 
 | Plugin | What it does |
 | --- | --- |
+| [Browser](packages/browser/) | Browse the web in a pane beside your session that stays signed in, and let agents use it too. |
 | [Codex Images](packages/codex-images/) | Generate and preview PNGs in Roam chat with a ChatGPT subscription, without adding duplicate GPT chat models. |
 | [Pi Roam QoL](packages/qol/) | Copy file paths, preview image attachments, continue a draft on another device, and find unread agent runs in the Inbox. |
 | [OpenTelemetry](packages/telemetry/) | Send agent usage to Claude Code's OpenTelemetry endpoint under the same metric names. Off by default; turn it on per project. |
@@ -17,6 +18,7 @@ stable ID declared in `plugin.json` and repeated in `plugin.ts`:
 
 | Folder | Pi Roam ID |
 | --- | --- |
+| `browser` | `trongthanh.browser` |
 | `codex-images` | `trongthanh.codex-images` |
 | `qol` | `trongthanh.qol` |
 | `telemetry` | `trongthanh.telemetry` |
